@@ -364,14 +364,18 @@
 
   .thumbs {
     margin-top: 10px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
     gap: 8px;
-  }
-  @media (min-width: 560px) {
-    .thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding: 2px 2px 6px;
+    scrollbar-width: thin;
   }
   .thumb-btn {
+    flex: 0 0 clamp(78px, 22vw, 112px);
+    scroll-snap-align: center;
     padding: 0;
     border: 2px solid transparent;
     border-radius: 9px;
@@ -379,6 +383,9 @@
     aspect-ratio: 4 / 3;
     background: #E0DBD1;
     cursor: pointer;
+  }
+  @media (min-width: 560px) {
+    .thumb-btn { flex-basis: 118px; }
   }
   .thumb-btn.active { border-color: var(--ink); }
   .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -570,12 +577,12 @@ const PROJECTS = [
     desc: "이미 오픈해 영업 중인 매장이라 풀·본드 오염 방지 보양을 꼼꼼하게 진행했습니다. 실사벽지는 시작점과 수평·수직이 틀어지면 그림이 어긋나기 때문에 기준선부터 정밀하게 잡아 시공했습니다.",
     photos: [
       { src: "img/hdl_1.jpg", cap: "메인 홀 천장 완성" },
+      { src: "img/hdl_6.jpg", cap: "천장 실사벽지 마감 1" },
+      { src: "img/hdl_7.jpg", cap: "천장 실사벽지 마감 2" },
       { src: "img/hdl_2.jpg", cap: "룸 실사벽지 마감" },
       { src: "img/hdl_3.jpg", cap: "룸 전체 구도" },
       { src: "img/hdl_4.jpg", cap: "룸 측면 마감" },
       { src: "img/hdl_5.jpg", cap: "현장 보양 · 시공 중" },
-      { src: "img/hdl_6.jpg", cap: "시공 진행 1" },
-      { src: "img/hdl_7.jpg", cap: "시공 진행 2" },
       { src: "img/hdl_8.jpg", cap: "시공 전 보양" },
       { src: "img/hdl_9.jpg", cap: "현장 전체 점검" }
     ]
@@ -595,9 +602,9 @@ const PROJECTS = [
     ],
     desc: "넓은 평수일수록 벽면의 평탄도와 이음매 완성도가 조명 아래 그대로 드러납니다. 밑작업과 보양부터 꼼꼼하게 잡아 거실·복도·안방까지 화사하고 정돈된 톤으로 마무리했습니다.",
     photos: [
+      { src: "img/xi_3.jpg", cap: "작은방 투톤 완성" },
       { src: "img/xi_1.jpg", cap: "복도·현관 화이트 마감" },
       { src: "img/xi_2.jpg", cap: "안방 조명·벽면 완성" },
-      { src: "img/xi_3.jpg", cap: "작은방 투톤 완성" },
       { src: "img/xi_4.jpg", cap: "거실 보양·밑작업" },
       { src: "img/xi_5.jpg", cap: "방 밑작업 1" },
       { src: "img/xi_6.jpg", cap: "방 밑작업 2" },
@@ -651,8 +658,8 @@ const PROJECTS = [
       { src: "img/gj_4.jpg", cap: "천장 초배 밑작업" },
       { src: "img/gj_5.jpg", cap: "밑작업 과정 1" },
       { src: "img/gj_6.jpg", cap: "밑작업 과정 2" },
-      { src: "img/gj_7.jpg", cap: "현장 준비 1" },
-      { src: "img/gj_8.jpg", cap: "현장 준비 2" }
+      { src: "img/gj_7.jpg", cap: "도배 전 · 방 (기존 벽지)" },
+      { src: "img/gj_8.jpg", cap: "도배 전 · 방" }
     ]
   },
   {
@@ -692,9 +699,29 @@ const PROJECTS = [
     desc: "생활 오염과 때가 묻은 발포벽지를 걷어내고 게링 작업 후 부직포 전체 띄움시공으로 바탕을 잡아, KS 그랑디 실크벽지와 LX 지아자연애 2.2T 장판으로 밝고 깔끔하게 마감한 해운대 센텀SD아파트 현장입니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224484282138",
     photos: [
-      { src: "img/blog_224484282138_1.jpg", cap: "거실 완성 — KS 그랑디" },
-      { src: "img/blog_224484282138_2.jpg", cap: "안방 완성 — 자개 장롱" },
-      { src: "img/blog_224484282138_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224484282138_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224484282138_02.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224484282138_03.jpg", cap: "도배 후 · 안방" },
+      { src: "img/blog_224484282138_04.jpg", cap: "도배 후 · 복도·주방" },
+      { src: "img/blog_224484282138_05.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224484282138_06.jpg", cap: "도배 후 · 작은방" },
+      { src: "img/blog_224484282138_07.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224484282138_08.jpg", cap: "작업 사진 · 게링·초배" },
+      { src: "img/blog_224484282138_09.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224484282138_10.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224484282138_11.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224484282138_12.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224484282138_13.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224484282138_14.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224484282138_15.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224484282138_16.jpg", cap: "도배 전 · 거실" },
+      { src: "img/blog_224484282138_17.jpg", cap: "도배 전 · 복도" },
+      { src: "img/blog_224484282138_18.jpg", cap: "도배 전 · 현관" },
+      { src: "img/blog_224484282138_19.jpg", cap: "도배 전 · 주방" },
+      { src: "img/blog_224484282138_20.jpg", cap: "도배 전 · 천장 손상" },
+      { src: "img/blog_224484282138_21.jpg", cap: "도배 전 · 안방" },
+      { src: "img/blog_224484282138_22.jpg", cap: "도배 전 · 작은방" },
+      { src: "img/blog_224484282138_23.jpg", cap: "도배 전 · 방" }
     ]
   },
   {
@@ -714,9 +741,22 @@ const PROJECTS = [
     desc: "짐이 다 들어와 있는 거주중 현장이라 가구·가전 보양부터 꼼꼼히 하고, 패인 홈과 요철을 퍼티로 잡은 뒤 부직포 초배로 바탕을 만들어 KS하이엔드벽지 그랑디로 마감한 금정구 남산동 현장입니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224481344375",
     photos: [
-      { src: "img/blog_224481344375_1.jpg", cap: "거실 완성 — KS 그랑디" },
-      { src: "img/blog_224481344375_2.jpg", cap: "주방·식탁 공간 완성" },
-      { src: "img/blog_224481344375_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224481344375_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224481344375_02.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224481344375_03.jpg", cap: "도배 후 · 거실 소파" },
+      { src: "img/blog_224481344375_04.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224481344375_05.jpg", cap: "도배 후 · 주방·식탁" },
+      { src: "img/blog_224481344375_06.jpg", cap: "도배 후 · 주방·식탁" },
+      { src: "img/blog_224481344375_07.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224481344375_08.jpg", cap: "작업 사진 · 복도 보양" },
+      { src: "img/blog_224481344375_09.jpg", cap: "작업 사진 · 거실 보양" },
+      { src: "img/blog_224481344375_10.jpg", cap: "작업 사진 · 가구 보양" },
+      { src: "img/blog_224481344375_11.jpg", cap: "작업 사진 · 벽지 철거 후 바탕" },
+      { src: "img/blog_224481344375_12.jpg", cap: "작업 사진 · 벽지 철거 후 바탕" },
+      { src: "img/blog_224481344375_13.jpg", cap: "작업 사진 · 천장 철거 후 바탕" },
+      { src: "img/blog_224481344375_14.jpg", cap: "도배 전 · 문틀 손상" },
+      { src: "img/blog_224481344375_15.jpg", cap: "도배 전 · 선반 자리 흠" },
+      { src: "img/blog_224481344375_16.jpg", cap: "도배 전 · 겉지 들뜸" }
     ]
   },
   {
@@ -734,9 +774,22 @@ const PROJECTS = [
     desc: "석고보드로 내장된 리모델링 모델하우스에 방염 디아망 포티스를 시공한 현장입니다. 작은 요철이나 티끌도 드러나는 디아망 특성에 맞춰 석고면 전체 샌딩과 퍼티, 각대, 심부직포 초배까지 밑작업에 공을 들였습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224478278480",
     photos: [
-      { src: "img/blog_224478278480_1.jpg", cap: "호텔 내부 완성 — 방염 디아망 포티스" },
-      { src: "img/blog_224478278480_2.jpg", cap: "기둥·벽면 마감" },
-      { src: "img/blog_224478278480_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224478278480_01.jpg", cap: "도배 후 · 창가 거실" },
+      { src: "img/blog_224478278480_02.jpg", cap: "도배 후 · 창가 거실" },
+      { src: "img/blog_224478278480_03.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224478278480_04.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224478278480_05.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224478278480_06.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224478278480_07.jpg", cap: "도배 후 · 벽면 마감" },
+      { src: "img/blog_224478278480_08.jpg", cap: "도배 후 · 디아망 질감" },
+      { src: "img/blog_224478278480_09.jpg", cap: "작업 사진 · 심부직포 초배" },
+      { src: "img/blog_224478278480_10.jpg", cap: "작업 사진 · 심부직포 초배" },
+      { src: "img/blog_224478278480_11.jpg", cap: "작업 사진 · 심부직포 초배" },
+      { src: "img/blog_224478278480_12.jpg", cap: "작업 사진 · 심부직포 초배" },
+      { src: "img/blog_224478278480_13.jpg", cap: "작업 사진 · 심부직포 초배" },
+      { src: "img/blog_224478278480_14.jpg", cap: "작업 사진 · 모서리 각대" },
+      { src: "img/blog_224478278480_15.jpg", cap: "도배 전 · 석고 바탕면" },
+      { src: "img/blog_224478278480_16.jpg", cap: "도배 전 · 석고 바탕면" }
     ]
   },
   {
@@ -756,9 +809,26 @@ const PROJECTS = [
     desc: "스레드에서 작업을 보고 연락 주신 고객님 댁으로, 준신축 아파트의 기존 벽지를 걷어내고 심부직포 초배와 삼중지 면처리 후 LX 베스트 실크벽지로 전체 도배를 마친 현장입니다. 거실·공용부는 크림화이트, 각 방은 퓨어화이트로 나눠 이틀에 걸쳐 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224464047706",
     photos: [
-      { src: "img/blog_224464047706_1.jpg", cap: "거실·주방 크림화이트" },
-      { src: "img/blog_224464047706_2.jpg", cap: "방 퓨어화이트" },
-      { src: "img/blog_224464047706_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224464047706_01.jpg", cap: "도배 후 · 주방·거실" },
+      { src: "img/blog_224464047706_02.jpg", cap: "도배 후 · 주방" },
+      { src: "img/blog_224464047706_03.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224464047706_04.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224464047706_05.jpg", cap: "도배 후 · 드레스룸" },
+      { src: "img/blog_224464047706_06.jpg", cap: "도배 후 · 드레스룸" },
+      { src: "img/blog_224464047706_07.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224464047706_08.jpg", cap: "작업 사진 · 철거 후 바탕" },
+      { src: "img/blog_224464047706_09.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224464047706_10.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224464047706_11.jpg", cap: "작업 사진 · 드레스룸 초배" },
+      { src: "img/blog_224464047706_12.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224464047706_13.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224464047706_14.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224464047706_15.jpg", cap: "작업 사진 · 드레스룸 초배" },
+      { src: "img/blog_224464047706_16.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224464047706_17.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224464047706_18.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224464047706_19.jpg", cap: "도배 전 · 욕실" },
+      { src: "img/blog_224464047706_20.jpg", cap: "도배 전 · 천장·상부 벽" }
     ]
   },
   {
@@ -776,9 +846,24 @@ const PROJECTS = [
     desc: "기장 대변리 상가건물 2·3층 천장만 도배한 현장입니다. 2층은 오래된 합지벽지에서 얼룩이 배어 나와 밀착 대신 전체 띄움시공으로 바꾸고 테두리에 삼중지 초배를 더했고, 3층은 몰딩 없는 구조에 맞춰 천장과 벽 경계를 세심하게 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224443459056",
     photos: [
-      { src: "img/blog_224443459056_1.jpg", cap: "천장도배 완성 — 창가 쪽" },
-      { src: "img/blog_224443459056_2.jpg", cap: "천장·보 단차 마감" },
-      { src: "img/blog_224443459056_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224443459056_01.jpg", cap: "도배 후 · 천장" },
+      { src: "img/blog_224443459056_02.jpg", cap: "도배 후 · 천장" },
+      { src: "img/blog_224443459056_03.jpg", cap: "도배 후 · 천장" },
+      { src: "img/blog_224443459056_04.jpg", cap: "도배 후 · 천장" },
+      { src: "img/blog_224443459056_05.jpg", cap: "도배 후 · 창가 천장" },
+      { src: "img/blog_224443459056_06.jpg", cap: "도배 후 · 천장" },
+      { src: "img/blog_224443459056_07.jpg", cap: "도배 후 · 천장" },
+      { src: "img/blog_224443459056_08.jpg", cap: "도배 후 · 천장" },
+      { src: "img/blog_224443459056_09.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224443459056_10.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224443459056_11.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224443459056_12.jpg", cap: "작업 사진 · 천장 초배" },
+      { src: "img/blog_224443459056_13.jpg", cap: "작업 사진 · 무몰딩 천장 초배" },
+      { src: "img/blog_224443459056_14.jpg", cap: "도배 전 · 기존 합지 천장" },
+      { src: "img/blog_224443459056_15.jpg", cap: "도배 전 · 기존 합지 천장" },
+      { src: "img/blog_224443459056_16.jpg", cap: "도배 전 · 천장" },
+      { src: "img/blog_224443459056_17.jpg", cap: "도배 전 · 천장" },
+      { src: "img/blog_224443459056_18.jpg", cap: "도배 전 · 천장" }
     ]
   },
   {
@@ -797,9 +882,25 @@ const PROJECTS = [
     desc: "벽지를 철거해 보니 실측 때와 달리 벽과 천장 바탕 상태가 좋지 않아, 계약했던 밀착시공 대신 품을 더 들여 전체 띄움시공으로 마감한 서면 타워베르빌 현장입니다. 알판이 철거됐던 거실 벽면까지 초배와 밑작업으로 정돈했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224408139080",
     photos: [
-      { src: "img/blog_224408139080_1.jpg", cap: "거실 전체 띄움시공 완성" },
-      { src: "img/blog_224408139080_2.jpg", cap: "방 마감" },
-      { src: "img/blog_224408139080_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224408139080_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224408139080_02.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224408139080_03.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224408139080_04.jpg", cap: "도배 후 · 작은방" },
+      { src: "img/blog_224408139080_05.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224408139080_06.jpg", cap: "도배 후 · 거실·주방" },
+      { src: "img/blog_224408139080_07.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224408139080_08.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224408139080_09.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224408139080_10.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224408139080_11.jpg", cap: "도배 전 · 거실 알판 철거" },
+      { src: "img/blog_224408139080_12.jpg", cap: "도배 전 · 거실" },
+      { src: "img/blog_224408139080_13.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224408139080_14.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224408139080_15.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224408139080_16.jpg", cap: "도배 전 · 복도" },
+      { src: "img/blog_224408139080_17.jpg", cap: "도배 전 · 천장" },
+      { src: "img/blog_224408139080_18.jpg", cap: "도배 전 · 천장" },
+      { src: "img/blog_224408139080_19.jpg", cap: "도배 전 · 벽면 손상" }
     ]
   },
   {
@@ -818,9 +919,28 @@ const PROJECTS = [
     desc: "셀프인테리어로 거실·입구방 확장과 우물천장 몰딩 철거까지 마친 현장에 도배와 장판을 시공했습니다. 확장부와 기존 벽·천장 사이 단차를 정리하고 고르지 않은 면을 띄움시공으로 보완해 개나리 로하스 회벽 톤과 LX 지아사랑애 3.2T 내추럴테라조로 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224397126701",
     photos: [
-      { src: "img/blog_224397126701_1.jpg", cap: "복도·거실 완성 — 개나리 로하스" },
-      { src: "img/blog_224397126701_2.jpg", cap: "방 완성" },
-      { src: "img/blog_224397126701_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224397126701_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224397126701_02.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224397126701_03.jpg", cap: "도배 후 · 주방·복도" },
+      { src: "img/blog_224397126701_04.jpg", cap: "도배 후 · 입구방" },
+      { src: "img/blog_224397126701_05.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224397126701_06.jpg", cap: "도배 후 · 공용부" },
+      { src: "img/blog_224397126701_07.jpg", cap: "작업 사진 · 천장 초배" },
+      { src: "img/blog_224397126701_08.jpg", cap: "작업 사진 · 천장 부직포 초배" },
+      { src: "img/blog_224397126701_09.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224397126701_10.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224397126701_11.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224397126701_12.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224397126701_13.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224397126701_14.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224397126701_15.jpg", cap: "도배 전 · 거실" },
+      { src: "img/blog_224397126701_16.jpg", cap: "도배 전 · 입구방" },
+      { src: "img/blog_224397126701_17.jpg", cap: "도배 전 · 입구방 벽지" },
+      { src: "img/blog_224397126701_18.jpg", cap: "도배 전 · 바닥 단차" },
+      { src: "img/blog_224397126701_19.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224397126701_20.jpg", cap: "도배 전 · 거실" },
+      { src: "img/blog_224397126701_21.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224397126701_22.jpg", cap: "도배 전 · 천장" }
     ]
   },
   {
@@ -839,9 +959,29 @@ const PROJECTS = [
     desc: "철거 후 벽면뿐 아니라 천장 곳곳에 손볼 곳이 많았던 31평 현장으로, 조명을 켰을 때 굴곡과 주름이 드러나지 않도록 밑작업에 공을 들인 시공입니다. LX 디아망 PR002-12 벽지와 LX 지아자연애 2.2T 오트샌드 장판으로 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224388047331",
     photos: [
-      { src: "img/blog_224388047331_1.jpg", cap: "T5 간접조명 아래 거실" },
-      { src: "img/blog_224388047331_2.jpg", cap: "주방·거실 마감" },
-      { src: "img/blog_224388047331_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224388047331_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224388047331_02.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224388047331_03.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224388047331_04.jpg", cap: "도배 후 · 주방·식당" },
+      { src: "img/blog_224388047331_05.jpg", cap: "도배 후 · 복도·주방" },
+      { src: "img/blog_224388047331_06.jpg", cap: "도배 후 · 주방 조명" },
+      { src: "img/blog_224388047331_07.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224388047331_08.jpg", cap: "도배 후 · 발코니 거실" },
+      { src: "img/blog_224388047331_09.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224388047331_10.jpg", cap: "도배 후 · 디아망 회벽 질감" },
+      { src: "img/blog_224388047331_11.jpg", cap: "작업 사진 · 철거 후 바탕" },
+      { src: "img/blog_224388047331_12.jpg", cap: "작업 사진 · 천장 타공부 정리" },
+      { src: "img/blog_224388047331_13.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224388047331_14.jpg", cap: "작업 사진 · 모서리 각대" },
+      { src: "img/blog_224388047331_15.jpg", cap: "작업 사진 · 천장 초배" },
+      { src: "img/blog_224388047331_16.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224388047331_17.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224388047331_18.jpg", cap: "도배 전 · 거실 아트월" },
+      { src: "img/blog_224388047331_19.jpg", cap: "도배 전 · 거실 아트월" },
+      { src: "img/blog_224388047331_20.jpg", cap: "도배 전 · 주방·식당" },
+      { src: "img/blog_224388047331_21.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224388047331_22.jpg", cap: "도배 전 · 천장 타공" },
+      { src: "img/blog_224388047331_23.jpg", cap: "도배 전 · 기존 벽지" }
     ]
   },
   {
@@ -859,9 +999,25 @@ const PROJECTS = [
     desc: "덧방이 반복된 구축아파트의 기존 벽지를 모두 걷어내고 바탕부터 다시 정리한 뒤 KS 하이엔드 벽지 그랑디로 전체 시공한 연산동 현장입니다. 굴곡진 아웃코너에 각대를 세워 각을 살리고 화이트 계열로 밝게 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224380136190",
     photos: [
-      { src: "img/blog_224380136190_1.jpg", cap: "거실·주방 완성" },
-      { src: "img/blog_224380136190_2.jpg", cap: "방 완성" },
-      { src: "img/blog_224380136190_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224380136190_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224380136190_02.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224380136190_03.jpg", cap: "도배 후 · 거실(베란다)" },
+      { src: "img/blog_224380136190_04.jpg", cap: "도배 후 · 주방·식당" },
+      { src: "img/blog_224380136190_05.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224380136190_06.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224380136190_07.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224380136190_08.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224380136190_09.jpg", cap: "도배 후 · 식탁 조명" },
+      { src: "img/blog_224380136190_10.jpg", cap: "도배 후 · 현관·복도" },
+      { src: "img/blog_224380136190_11.jpg", cap: "작업 사진 · 기존 벽지 철거" },
+      { src: "img/blog_224380136190_12.jpg", cap: "작업 사진 · 철거 후 바탕" },
+      { src: "img/blog_224380136190_13.jpg", cap: "작업 사진 · 문틀 철거 후 바탕" },
+      { src: "img/blog_224380136190_14.jpg", cap: "작업 사진 · 철거 후 거실" },
+      { src: "img/blog_224380136190_15.jpg", cap: "도배 전 · 주방·식당" },
+      { src: "img/blog_224380136190_16.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224380136190_17.jpg", cap: "도배 전 · 낙서 벽면" },
+      { src: "img/blog_224380136190_18.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224380136190_19.jpg", cap: "도배 전 · 주방" }
     ]
   },
   {
@@ -880,9 +1036,18 @@ const PROJECTS = [
     desc: "이사를 앞두고 진행한 재도배 현장으로, 철거 후 고르지 않은 벽면에 삼중지 면처리를 하고 천장은 밀착, 벽면은 전체 띄움시공으로 마감했습니다. 거실 아트월 자리까지 화이트톤 도배로 통일해 공간이 밝고 깔끔해졌습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224377925695",
     photos: [
-      { src: "img/blog_224377925695_1.jpg", cap: "거실 완성 — 화이트톤" },
-      { src: "img/blog_224377925695_2.jpg", cap: "방 완성" },
-      { src: "img/blog_224377925695_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224377925695_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224377925695_02.jpg", cap: "도배 후 · 안방" },
+      { src: "img/blog_224377925695_03.jpg", cap: "도배 후 · 거실·복도" },
+      { src: "img/blog_224377925695_04.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224377925695_05.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224377925695_06.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224377925695_07.jpg", cap: "도배 후 · 거실(아트월 자리)" },
+      { src: "img/blog_224377925695_08.jpg", cap: "작업 사진 · 철거 후 바탕" },
+      { src: "img/blog_224377925695_09.jpg", cap: "작업 사진 · 벽면 띄움 초배" },
+      { src: "img/blog_224377925695_10.jpg", cap: "작업 사진 · 삼중지 면처리" },
+      { src: "img/blog_224377925695_11.jpg", cap: "작업 사진 · 삼중지 면처리" },
+      { src: "img/blog_224377925695_12.jpg", cap: "작업 사진 · 삼중지 면처리" }
     ]
   },
   {
@@ -900,9 +1065,13 @@ const PROJECTS = [
     desc: "오랫동안 쓰지 않아 누수 자국과 생활 오염이 남아 있던 공간을 직원 휴게실로 단장한 현장입니다. 기존 벽지를 모두 철거해 바탕을 정리하고 KS 합지 회벽 화이트와 LX 뉴청맥 1.8T 장판으로 밝고 깨끗하게 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224371556829",
     photos: [
-      { src: "img/blog_224371556829_1.jpg", cap: "휴게실 전체 완성" },
-      { src: "img/blog_224371556829_2.jpg", cap: "정리된 휴게 공간" },
-      { src: "img/blog_224371556829_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224371556829_01.jpg", cap: "도배 후 · 휴게실" },
+      { src: "img/blog_224371556829_02.jpg", cap: "도배 후 · 휴게실 전체" },
+      { src: "img/blog_224371556829_03.jpg", cap: "도배 후 · 창가" },
+      { src: "img/blog_224371556829_04.jpg", cap: "도배 후 · 휴게실" },
+      { src: "img/blog_224371556829_05.jpg", cap: "도배 전 · 휴게실" },
+      { src: "img/blog_224371556829_06.jpg", cap: "도배 전 · 누수 흔적" },
+      { src: "img/blog_224371556829_07.jpg", cap: "도배 전 · 휴게실" }
     ]
   },
   {
@@ -919,9 +1088,17 @@ const PROJECTS = [
     desc: "작업 전날 늦게 일정이 확정돼 사전 실측 없이 당일 재단과 시공까지 진행한 현장입니다. 현장 상황을 보고 작업 순서를 정해 천장은 더뷰 실크벽지, 벽은 이룸 실크벽지로 깨끗하고 밝게 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224354702261",
     photos: [
-      { src: "img/blog_224354702261_1.jpg", cap: "벽면 완성 — 이룸 실크벽지" },
-      { src: "img/blog_224354702261_2.jpg", cap: "천장·벽 마감 — 더뷰 실크벽지" },
-      { src: "img/blog_224354702261_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224354702261_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224354702261_02.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224354702261_03.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224354702261_04.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224354702261_05.jpg", cap: "도배 후 · 복도·현관" },
+      { src: "img/blog_224354702261_06.jpg", cap: "도배 후 · 거실 복도" },
+      { src: "img/blog_224354702261_07.jpg", cap: "도배 후 · 붙박이장" },
+      { src: "img/blog_224354702261_08.jpg", cap: "도배 후 · 붙박이장" },
+      { src: "img/blog_224354702261_09.jpg", cap: "도배 전 · 주방" },
+      { src: "img/blog_224354702261_10.jpg", cap: "도배 전 · 복도" },
+      { src: "img/blog_224354702261_11.jpg", cap: "도배 전 · 방" }
     ]
   },
   {
@@ -939,9 +1116,26 @@ const PROJECTS = [
     desc: "신축 입주 후 처음 진행한 도배로, 눈에 잘 보이지 않는 드레스룸·시스템장 뒤·팬트리·냉장고장 안쪽까지 기존 벽지를 모두 철거하고 부직포 띄움시공으로 바탕을 잡아 마감한 서면 현장입니다. 철거했던 시스템장과 조명도 다시 설치해 드렸습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224350893001",
     photos: [
-      { src: "img/blog_224350893001_1.jpg", cap: "복도·방 마감" },
-      { src: "img/blog_224350893001_2.jpg", cap: "방 마감" },
-      { src: "img/blog_224350893001_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224350893001_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224350893001_02.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224350893001_03.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224350893001_04.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224350893001_05.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224350893001_06.jpg", cap: "도배 후 · 드레스룸 시스템장" },
+      { src: "img/blog_224350893001_07.jpg", cap: "작업 사진 · 기존 벽지 철거" },
+      { src: "img/blog_224350893001_08.jpg", cap: "작업 사진 · 철거 후 복도" },
+      { src: "img/blog_224350893001_09.jpg", cap: "작업 사진 · 철거 후 바탕면" },
+      { src: "img/blog_224350893001_10.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224350893001_11.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224350893001_12.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224350893001_13.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224350893001_14.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224350893001_15.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224350893001_16.jpg", cap: "도배 전 · 복도" },
+      { src: "img/blog_224350893001_17.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224350893001_18.jpg", cap: "도배 전 · 벽면" },
+      { src: "img/blog_224350893001_19.jpg", cap: "도배 전 · 드레스룸" },
+      { src: "img/blog_224350893001_20.jpg", cap: "도배 전 · 방" }
     ]
   },
   {
@@ -959,9 +1153,22 @@ const PROJECTS = [
     desc: "첫날 벽지를 모두 철거하던 중 천장에서 누수가 발견돼 공사를 중단하고, 누수 처리와 건조를 확인한 뒤 다시 들어가 마무리한 구축아파트 리모델링 현장입니다. 폼본드 몰딩 보강과 틈새 정리 후 천장·벽 전체 부직포 띄움시공, LX 지아 자연애 2.2T 장판으로 밝게 완성했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224348421417",
     photos: [
-      { src: "img/blog_224348421417_1.jpg", cap: "방 완성 — LX 지아 자연애 2.2T" },
-      { src: "img/blog_224348421417_2.jpg", cap: "거실·복도 완성" },
-      { src: "img/blog_224348421417_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224348421417_01.jpg", cap: "도배 후 · 거실·주방" },
+      { src: "img/blog_224348421417_02.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224348421417_03.jpg", cap: "도배 후 · 복도·주방" },
+      { src: "img/blog_224348421417_04.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224348421417_05.jpg", cap: "작업 사진 · 천장 누수 발견" },
+      { src: "img/blog_224348421417_06.jpg", cap: "작업 사진 · 철거 후 천장" },
+      { src: "img/blog_224348421417_07.jpg", cap: "작업 사진 · 철거 후 거실" },
+      { src: "img/blog_224348421417_08.jpg", cap: "작업 사진 · 철거 후 바탕" },
+      { src: "img/blog_224348421417_09.jpg", cap: "작업 사진 · 철거 후 천장" },
+      { src: "img/blog_224348421417_10.jpg", cap: "작업 사진 · 창호 틈새 보강" },
+      { src: "img/blog_224348421417_11.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224348421417_12.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224348421417_13.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224348421417_14.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224348421417_15.jpg", cap: "도배 전 · 거실" },
+      { src: "img/blog_224348421417_16.jpg", cap: "도배 전 · 현관" }
     ]
   },
   {
@@ -981,9 +1188,23 @@ const PROJECTS = [
     desc: "고객님이 살고 있는 상태에서 도배와 장판을 진행한 거주중 시공입니다. 생활 동선에 맞춰 공간을 순차적으로 작업하고 붙박이장은 그대로 보양했으며, KS 그랑디 G002-4 벽지와 부분 장판으로 이틀 만에 밝고 넓은 분위기로 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224344558406",
     photos: [
-      { src: "img/blog_224344558406_1.jpg", cap: "거실 완성 — KS 그랑디" },
-      { src: "img/blog_224344558406_2.jpg", cap: "침실 완성" },
-      { src: "img/blog_224344558406_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224344558406_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224344558406_02.jpg", cap: "도배 후 · 침실" },
+      { src: "img/blog_224344558406_03.jpg", cap: "도배 후 · 침실" },
+      { src: "img/blog_224344558406_04.jpg", cap: "도배 후 · 침실" },
+      { src: "img/blog_224344558406_05.jpg", cap: "도배 후 · 작은방" },
+      { src: "img/blog_224344558406_06.jpg", cap: "도배 후 · 주방" },
+      { src: "img/blog_224344558406_07.jpg", cap: "도배 후 · 그랑디 질감" },
+      { src: "img/blog_224344558406_08.jpg", cap: "도배 후 · 시스템에어컨 주변" },
+      { src: "img/blog_224344558406_09.jpg", cap: "작업 사진 · 거실 보양" },
+      { src: "img/blog_224344558406_10.jpg", cap: "작업 사진 · 거실 보양" },
+      { src: "img/blog_224344558406_11.jpg", cap: "작업 사진 · 침실 보양" },
+      { src: "img/blog_224344558406_12.jpg", cap: "작업 사진 · 거실 보양" },
+      { src: "img/blog_224344558406_13.jpg", cap: "작업 사진 · 붙박이장 보양" },
+      { src: "img/blog_224344558406_14.jpg", cap: "작업 사진 · 시스템장 보양" },
+      { src: "img/blog_224344558406_15.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224344558406_16.jpg", cap: "작업 사진 · 문선 삼중지 마감" },
+      { src: "img/blog_224344558406_17.jpg", cap: "작업 사진 · 부직포 초배" }
     ]
   },
   {
@@ -1002,9 +1223,20 @@ const PROJECTS = [
     desc: "덧방이 반복된 오래된 주택이라 거실 천장과 벽체를 석고보드 목공으로 새로 잡고, 방은 천장 보수와 미미선 정리 후 부직포 띄움시공으로 바탕부터 다시 만든 범천동 현장입니다. 합지벽지와 LX 지아 자연애 2.2T 장판을 무늬 방향에 맞춰 시공하고, 고객님이 준비한 전등도 교체해 드렸습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224342504248",
     photos: [
-      { src: "img/blog_224342504248_1.jpg", cap: "방 완성 — 합지벽지" },
-      { src: "img/blog_224342504248_2.jpg", cap: "방 마감 — 합지벽지" },
-      { src: "img/blog_224342504248_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224342504248_01.jpg", cap: "도배 후 · 거실·주방" },
+      { src: "img/blog_224342504248_02.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224342504248_03.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224342504248_04.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224342504248_05.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224342504248_06.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224342504248_07.jpg", cap: "작업 사진 · 석고보드 목공" },
+      { src: "img/blog_224342504248_08.jpg", cap: "작업 사진 · 석고보드 목공" },
+      { src: "img/blog_224342504248_09.jpg", cap: "도배 전 · 복도" },
+      { src: "img/blog_224342504248_10.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224342504248_11.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224342504248_12.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224342504248_13.jpg", cap: "도배 전 · 벽면 손상" },
+      { src: "img/blog_224342504248_14.jpg", cap: "도배 전 · 벽면 손상" }
     ]
   },
   {
@@ -1022,9 +1254,16 @@ const PROJECTS = [
     desc: "오래 사용한 흔적이 남아 어둡고 낡았던 경성대 인근 식당을 전체 도배로 단장한 현장입니다. 텍스 천장인 주방은 바탕 작업을 먼저 한 뒤 시공했고, 몰딩 없는 홀은 천장과 벽이 만나는 칼선을 일정하게 맞춰 합지벽지로 밝고 깔끔하게 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224340907634",
     photos: [
-      { src: "img/blog_224340907634_1.jpg", cap: "홀 완성 — 합지벽지" },
-      { src: "img/blog_224340907634_2.jpg", cap: "벽면 마감 디테일" },
-      { src: "img/blog_224340907634_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224340907634_01.jpg", cap: "도배 후 · 홀" },
+      { src: "img/blog_224340907634_02.jpg", cap: "도배 후 · 합지 이음매" },
+      { src: "img/blog_224340907634_03.jpg", cap: "작업 사진 · 주방 천장 바탕 작업" },
+      { src: "img/blog_224340907634_04.jpg", cap: "작업 사진 · 벽면 단차·이음매 정리" },
+      { src: "img/blog_224340907634_05.jpg", cap: "작업 사진 · 무몰딩 천장 마감" },
+      { src: "img/blog_224340907634_06.jpg", cap: "작업 사진 · 무몰딩 모서리 마감" },
+      { src: "img/blog_224340907634_07.jpg", cap: "작업 사진 · 홀 합지 시공" },
+      { src: "img/blog_224340907634_08.jpg", cap: "도배 전 · 홀" },
+      { src: "img/blog_224340907634_09.jpg", cap: "도배 전 · 홀 내부" },
+      { src: "img/blog_224340907634_10.jpg", cap: "도배 전 · 천장 텍스" }
     ]
   },
   {
@@ -1041,9 +1280,23 @@ const PROJECTS = [
     desc: "거제도 외포리의 단독주택을 기존 벽지 전체 철거부터 다시 시공한 리모델링 현장입니다. 문틀 교체로 벌어진 틈은 보강재로 메우고 굴곡진 모서리는 각대를 세워 잡은 뒤, 천장과 벽 전체를 부직포 띄움시공으로 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224335088997",
     photos: [
-      { src: "img/blog_224335088997_1.jpg", cap: "창가 쪽 마감" },
-      { src: "img/blog_224335088997_2.jpg", cap: "방 완성" },
-      { src: "img/blog_224335088997_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224335088997_01.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224335088997_02.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224335088997_03.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224335088997_04.jpg", cap: "도배 후 · 현관" },
+      { src: "img/blog_224335088997_05.jpg", cap: "작업 사진 · 철거 후 실내" },
+      { src: "img/blog_224335088997_06.jpg", cap: "작업 사진 · 철거 후 방" },
+      { src: "img/blog_224335088997_07.jpg", cap: "작업 사진 · 철거 후 창가" },
+      { src: "img/blog_224335088997_08.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224335088997_09.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224335088997_10.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224335088997_11.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224335088997_12.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224335088997_13.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224335088997_14.jpg", cap: "작업 사진 · 부직포 띄움 초배" },
+      { src: "img/blog_224335088997_15.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224335088997_16.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224335088997_17.jpg", cap: "도배 전 · 천장" }
     ]
   },
   {
@@ -1061,9 +1314,24 @@ const PROJECTS = [
     desc: "벽체가 대형 타일로 마감된 양산 복층주택에서 천장만 약 50평을 시공한 현장입니다. 우물천장과 단내림, 복층 계단까지 이어지는 구조라 네바리 작업과 삼중지 초배로 보강하고, 다운라이트·간접조명 타공 위치에 맞춰 이음매를 잡았습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224335086638",
     photos: [
-      { src: "img/blog_224335086638_1.jpg", cap: "복층 거실 천장" },
-      { src: "img/blog_224335086638_2.jpg", cap: "방 천장 마감" },
-      { src: "img/blog_224335086638_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224335086638_01.jpg", cap: "도배 후 · 거실 천장" },
+      { src: "img/blog_224335086638_02.jpg", cap: "도배 후 · 천장 다운라이트" },
+      { src: "img/blog_224335086638_03.jpg", cap: "작업 사진 · 천장 네바리·삼중지 초배" },
+      { src: "img/blog_224335086638_04.jpg", cap: "작업 사진 · 천장 초배" },
+      { src: "img/blog_224335086638_05.jpg", cap: "작업 사진 · 우물천장 초배" },
+      { src: "img/blog_224335086638_06.jpg", cap: "작업 사진 · 천장 초배" },
+      { src: "img/blog_224335086638_07.jpg", cap: "작업 사진 · 천장 초배" },
+      { src: "img/blog_224335086638_08.jpg", cap: "작업 사진 · 계단 천장 초배" },
+      { src: "img/blog_224335086638_09.jpg", cap: "작업 사진 · 천장 초배" },
+      { src: "img/blog_224335086638_10.jpg", cap: "작업 사진 · 거실 천장 초배" },
+      { src: "img/blog_224335086638_11.jpg", cap: "작업 사진 · 천장 초배" },
+      { src: "img/blog_224335086638_12.jpg", cap: "작업 사진 · 계단 천장 초배" },
+      { src: "img/blog_224335086638_13.jpg", cap: "도배 전 · 현장" },
+      { src: "img/blog_224335086638_14.jpg", cap: "도배 전 · 거실 천장" },
+      { src: "img/blog_224335086638_15.jpg", cap: "도배 전 · 우물천장" },
+      { src: "img/blog_224335086638_16.jpg", cap: "도배 전 · 천장" },
+      { src: "img/blog_224335086638_17.jpg", cap: "도배 전 · 계단" },
+      { src: "img/blog_224335086638_18.jpg", cap: "도배 전 · 천장" }
     ]
   },
   {
@@ -1080,9 +1348,13 @@ const PROJECTS = [
     desc: "5년 사용한 캠핑카 바닥 장판을 LX 지아 자연애 화이트마블 2.2T로 교체한 현장입니다. 차량 내부라 벽으로 꺾어 올리는 마감이 안 되는 구조여서 상담 끝에 실리콘 마감으로 정하고, 600각 패턴 기준선을 신중하게 잡아 짙은 우드톤에서 밝은 화이트마블로 바꿨습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224331787572",
     photos: [
-      { src: "img/blog_224331787572_1.jpg", cap: "화이트마블 장판 완성" },
-      { src: "img/blog_224331787572_2.jpg", cap: "시공 전 우드무늬 장판" },
-      { src: "img/blog_224331787572_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224331787572_01.jpg", cap: "시공 후 · 화이트마블 장판" },
+      { src: "img/blog_224331787572_02.jpg", cap: "작업 사진 · 아덱스 실리콘" },
+      { src: "img/blog_224331787572_03.jpg", cap: "시공 전 · 기존 장판" },
+      { src: "img/blog_224331787572_04.jpg", cap: "시공 전 · 기존 장판" },
+      { src: "img/blog_224331787572_05.jpg", cap: "시공 전 · 가장자리 틈" },
+      { src: "img/blog_224331787572_06.jpg", cap: "시공 전 · 들뜬 부분" },
+      { src: "img/blog_224331787572_07.jpg", cap: "시공 전 · 이음매" }
     ]
   },
   {
@@ -1100,9 +1372,13 @@ const PROJECTS = [
     desc: "일반적인 전면 풀칠 대신 양쪽 가장자리만 풀칠하고 가운데는 물칠하는 미스바리 시공으로 마감한 해운대 중동 CID건설 사무실 현장입니다. 벽체 움직임이나 미세 균열에 안정적인 방식으로, 석고보드 이음부 보강부터 정배·마감까지 꼼꼼하게 진행했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224328989272",
     photos: [
-      { src: "img/blog_224328989272_1.jpg", cap: "사무실 안쪽 마감" },
-      { src: "img/blog_224328989272_2.jpg", cap: "창가 벽면 마감" },
-      { src: "img/blog_224328989272_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224328989272_01.jpg", cap: "도배 후 · 사무실" },
+      { src: "img/blog_224328989272_02.jpg", cap: "도배 후 · 사무실 전체" },
+      { src: "img/blog_224328989272_03.jpg", cap: "도배 후 · 사무실" },
+      { src: "img/blog_224328989272_04.jpg", cap: "도배 후 · 벽면" },
+      { src: "img/blog_224328989272_05.jpg", cap: "도배 후 · 천장" },
+      { src: "img/blog_224328989272_06.jpg", cap: "작업 사진 · 석고보드 이음부 보강" },
+      { src: "img/blog_224328989272_07.jpg", cap: "작업 사진 · 미스바리 시공" }
     ]
   },
   {
@@ -1120,9 +1396,16 @@ const PROJECTS = [
     desc: "구축아파트 전체 리모델링이 진행 중인 현장에 무몰딩 천장과 히든도어 라인에 맞춰 도배를 시공했습니다. 석고보드 파손과 이음부 단차를 보수하고 천장과 벽의 직각을 확인하며 칼선을 균일하게 맞춰 차분한 그레이 톤으로 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224321533032",
     photos: [
-      { src: "img/blog_224321533032_1.jpg", cap: "방 완성 — 그레이 톤" },
-      { src: "img/blog_224321533032_2.jpg", cap: "방 완성 — 무몰딩 천장" },
-      { src: "img/blog_224321533032_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224321533032_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224321533032_02.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224321533032_03.jpg", cap: "작업 사진 · 천장·벽 석고 보수" },
+      { src: "img/blog_224321533032_04.jpg", cap: "작업 사진 · 거실 공정" },
+      { src: "img/blog_224321533032_05.jpg", cap: "작업 사진 · 방 석고 보수" },
+      { src: "img/blog_224321533032_06.jpg", cap: "작업 사진 · 방 석고 보수" },
+      { src: "img/blog_224321533032_07.jpg", cap: "작업 사진 · 철거 후 복도" },
+      { src: "img/blog_224321533032_08.jpg", cap: "도배 전 · 거실" },
+      { src: "img/blog_224321533032_09.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224321533032_10.jpg", cap: "도배 전 · 방" }
     ]
   },
   {
@@ -1140,9 +1423,14 @@ const PROJECTS = [
     desc: "정관 해모로 44평 리모델링 현장에 LX 디아망 PR002-12를 전체 시공했습니다. 거실 사각 무몰딩 우물천장과 안방·드레스룸을 잇는 아치게이트가 포인트이며, 이미 시공된 바닥재 보양에 신경 쓰며 아트월과 새 가벽까지 도배로 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224317474990",
     photos: [
-      { src: "img/blog_224317474990_1.jpg", cap: "거실·아치게이트" },
-      { src: "img/blog_224317474990_2.jpg", cap: "안방 — LX 디아망" },
-      { src: "img/blog_224317474990_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224317474990_01.jpg", cap: "도배 후 · 거실(아치게이트)" },
+      { src: "img/blog_224317474990_02.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224317474990_03.jpg", cap: "도배 후 · 아치게이트" },
+      { src: "img/blog_224317474990_04.jpg", cap: "도배 후 · 거실 창가" },
+      { src: "img/blog_224317474990_05.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224317474990_06.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224317474990_07.jpg", cap: "도배 후 · 우물천장" },
+      { src: "img/blog_224317474990_08.jpg", cap: "작업 사진 · 바닥 보양·아트월 정리" }
     ]
   },
   {
@@ -1160,9 +1448,9 @@ const PROJECTS = [
     desc: "울산 신축아파트 안 어린이놀이터에 방염벽지를 시공한 현장입니다. 층고 2800mm 공간에 귀네바리와 부직포 초배로 바탕을 잡고, 별·달·해 패턴이 있는 LX Z:IN 룰라바이 화이트 무늬벽지를 무늬 위치에 맞춰 재단해 안전하게 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224311161151",
     photos: [
-      { src: "img/blog_224311161151_1.jpg", cap: "놀이터 전체 — 방염벽지" },
-      { src: "img/blog_224311161151_2.jpg", cap: "룰라바이 화이트 패턴" },
-      { src: "img/blog_224311161151_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224311161151_01.jpg", cap: "도배 후 · 어린이놀이터" },
+      { src: "img/blog_224311161151_02.jpg", cap: "도배 후 · 방염 무늬벽지" },
+      { src: "img/blog_224311161151_03.jpg", cap: "도배 후 · 놀이터 벽면" }
     ]
   },
   {
@@ -1180,9 +1468,15 @@ const PROJECTS = [
     desc: "모든 벽면이 석고보드인 양산 덕계 사무실에 합지벽지를 시공한 현장입니다. 이음부를 네바리로 보강한 뒤 밀착 시공했고, 몰딩 없는 텍스 천장과의 틈은 우레탄폼으로 메우고 진한 문틀 경계 칼선을 정교하게 정리했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224311155031",
     photos: [
-      { src: "img/blog_224311155031_1.jpg", cap: "사무실 마감" },
-      { src: "img/blog_224311155031_2.jpg", cap: "창가 쪽 마감" },
-      { src: "img/blog_224311155031_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224311155031_01.jpg", cap: "도배 후 · 사무실" },
+      { src: "img/blog_224311155031_02.jpg", cap: "도배 후 · 사무실 전체" },
+      { src: "img/blog_224311155031_03.jpg", cap: "도배 후 · 사무실" },
+      { src: "img/blog_224311155031_04.jpg", cap: "도배 후 · 천장·벽" },
+      { src: "img/blog_224311155031_05.jpg", cap: "도배 후 · 사무실" },
+      { src: "img/blog_224311155031_06.jpg", cap: "도배 후 · 창가" },
+      { src: "img/blog_224311155031_07.jpg", cap: "도배 후 · 창가" },
+      { src: "img/blog_224311155031_08.jpg", cap: "도배 후 · 석고 이음매" },
+      { src: "img/blog_224311155031_09.jpg", cap: "도배 후 · 무몰딩 천장 경계" }
     ]
   },
   {
@@ -1200,9 +1494,14 @@ const PROJECTS = [
     desc: "창가 주변 누수와 환기 부족으로 벽지가 들뜨고 변색된 대연동 오피스텔 투룸 현장입니다. 누수 원인 해결과 건조 상태를 확인한 뒤 들뜬 벽지를 모두 제거하고 LX 베스트 82601-05로 밝고 깔끔하게 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224310455112",
     photos: [
-      { src: "img/blog_224310455112_1.jpg", cap: "거실 완성 — LX 베스트" },
-      { src: "img/blog_224310455112_2.jpg", cap: "주방·거실 마감" },
-      { src: "img/blog_224310455112_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224310455112_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224310455112_02.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224310455112_03.jpg", cap: "도배 후 · 주방·현관" },
+      { src: "img/blog_224310455112_04.jpg", cap: "도배 후 · 침실" },
+      { src: "img/blog_224310455112_05.jpg", cap: "도배 전 · 거실 누수 흔적" },
+      { src: "img/blog_224310455112_06.jpg", cap: "도배 전 · 창가 누수" },
+      { src: "img/blog_224310455112_07.jpg", cap: "도배 전 · 벽지 들뜸" },
+      { src: "img/blog_224310455112_08.jpg", cap: "도배 전 · 침실" }
     ]
   },
   {
@@ -1219,9 +1518,13 @@ const PROJECTS = [
     desc: "장마철 천창 누수로 물자국과 얼룩이 생긴 당감뜨란채 옥탑방을 복원한 현장입니다. 누수 원인을 확인하고 손상된 벽지를 제거해 면을 정리한 뒤, 경사진 천장과 천창 주변 이음매·모서리까지 꼼꼼하게 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224308199262",
     photos: [
-      { src: "img/blog_224308199262_1.jpg", cap: "옥탑방 천창 쪽 완성" },
-      { src: "img/blog_224308199262_2.jpg", cap: "천장·벽 마감" },
-      { src: "img/blog_224308199262_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224308199262_01.jpg", cap: "도배 후 · 천창 주변" },
+      { src: "img/blog_224308199262_02.jpg", cap: "도배 후 · 옥탑방" },
+      { src: "img/blog_224308199262_03.jpg", cap: "도배 후 · 천창·모서리" },
+      { src: "img/blog_224308199262_04.jpg", cap: "도배 후 · 라디에이터 벽" },
+      { src: "img/blog_224308199262_05.jpg", cap: "도배 전 · 천창 누수 흔적" },
+      { src: "img/blog_224308199262_06.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224308199262_07.jpg", cap: "도배 전 · 천장 얼룩" }
     ]
   },
   {
@@ -1238,9 +1541,13 @@ const PROJECTS = [
     desc: "윗층 누수로 천장과 벽면이 손상돼 재도배를 의뢰하신 서면 노르웨이숲 현장입니다. 손상된 벽지를 모두 철거하고 천장은 네바리 후 밀착시공, 벽면은 부직포 초배 후 도배로 밝고 깔끔하게 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224308127161",
     photos: [
-      { src: "img/blog_224308127161_1.jpg", cap: "천장·벽 완성" },
-      { src: "img/blog_224308127161_2.jpg", cap: "거실 마감" },
-      { src: "img/blog_224308127161_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224308127161_01.jpg", cap: "도배 후 · 거실·주방" },
+      { src: "img/blog_224308127161_02.jpg", cap: "도배 후 · 창가" },
+      { src: "img/blog_224308127161_03.jpg", cap: "도배 후 · 현관·복도" },
+      { src: "img/blog_224308127161_04.jpg", cap: "작업 사진 · 벽지 철거 후" },
+      { src: "img/blog_224308127161_05.jpg", cap: "작업 사진 · 천장 네바리" },
+      { src: "img/blog_224308127161_06.jpg", cap: "도배 전 · 천장 누수 흔적" },
+      { src: "img/blog_224308127161_07.jpg", cap: "도배 전 · 천장 누수" }
     ]
   },
   {
@@ -1257,9 +1564,22 @@ const PROJECTS = [
     desc: "어르신들이 생활하는 해운대 사랑드림재활주간보호센터에 방염벽지를 시공한 현장입니다. 센터 운영에 지장이 없도록 일정을 조율하고, 기존 합지 이음매 부분을 모두 네바리로 보강한 뒤 원형 구조물과 간접조명 박스, 수납장 주변을 정교하게 재단해 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224306612271",
     photos: [
-      { src: "img/blog_224306612271_1.jpg", cap: "센터 내부 — 방염벽지" },
-      { src: "img/blog_224306612271_2.jpg", cap: "프로그램실" },
-      { src: "img/blog_224306612271_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224306612271_01.jpg", cap: "도배 후 · 프로그램실" },
+      { src: "img/blog_224306612271_02.jpg", cap: "도배 후 · 재활운동실" },
+      { src: "img/blog_224306612271_03.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224306612271_04.jpg", cap: "도배 후 · 복도 벽면" },
+      { src: "img/blog_224306612271_05.jpg", cap: "도배 후 · 복도 게시판" },
+      { src: "img/blog_224306612271_06.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224306612271_07.jpg", cap: "도배 후 · 복도·계단" },
+      { src: "img/blog_224306612271_08.jpg", cap: "도배 후 · 원형 구조물" },
+      { src: "img/blog_224306612271_09.jpg", cap: "도배 후 · 수납장 코너" },
+      { src: "img/blog_224306612271_10.jpg", cap: "도배 후 · 선반 코너" },
+      { src: "img/blog_224306612271_11.jpg", cap: "도배 전 · 프로그램실" },
+      { src: "img/blog_224306612271_12.jpg", cap: "도배 전 · 복도" },
+      { src: "img/blog_224306612271_13.jpg", cap: "도배 전 · 복도 이음매" },
+      { src: "img/blog_224306612271_14.jpg", cap: "도배 전 · 원형 구조물" },
+      { src: "img/blog_224306612271_15.jpg", cap: "도배 전 · 수납장 코너" },
+      { src: "img/blog_224306612271_16.jpg", cap: "도배 전 · 창가 벽면" }
     ]
   },
   {
@@ -1278,9 +1598,25 @@ const PROJECTS = [
     desc: "입주를 앞두고 일정이 촉박했지만 텍스 위 기존 벽지를 모두 철거하고 부직포 초배 후 그랑디 회벽 질감 벽지로 전체 시공한 수영 SK뷰1단지 현장입니다. 무몰딩 사각 우물천장과 문틀·붙박이장 마이너스 마감까지 세심하게 마무리했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224301590340",
     photos: [
-      { src: "img/blog_224301590340_1.jpg", cap: "거실 완성 — 그랑디" },
-      { src: "img/blog_224301590340_2.jpg", cap: "방 완성" },
-      { src: "img/blog_224301590340_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224301590340_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224301590340_02.jpg", cap: "도배 후 · 거실 창가" },
+      { src: "img/blog_224301590340_03.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224301590340_04.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224301590340_05.jpg", cap: "도배 후 · 방(붙박이장)" },
+      { src: "img/blog_224301590340_06.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224301590340_07.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224301590340_08.jpg", cap: "도배 후 · 방" },
+      { src: "img/blog_224301590340_09.jpg", cap: "도배 후 · 문틀 마감" },
+      { src: "img/blog_224301590340_10.jpg", cap: "작업 사진 · 벽지 철거 후" },
+      { src: "img/blog_224301590340_11.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224301590340_12.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224301590340_13.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224301590340_14.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224301590340_15.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224301590340_16.jpg", cap: "작업 사진 · 부직포 초배" },
+      { src: "img/blog_224301590340_17.jpg", cap: "도배 전 · 기존 벽지" },
+      { src: "img/blog_224301590340_18.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224301590340_19.jpg", cap: "도배 전 · 방" }
     ]
   },
   {
@@ -1298,9 +1634,17 @@ const PROJECTS = [
     desc: "결로와 누수로 벽 하단 곰팡이가 깊게 번진 양산 범어주공아파트 3차 현장입니다. 곰팡이를 긁어내고 약품 처리한 뒤 단열재와 부직포로 바탕을 다시 잡아 합지벽지로 마감하고, 눅눅했던 바닥도 장판으로 함께 새로 시공했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224300409689",
     photos: [
-      { src: "img/blog_224300409689_1.jpg", cap: "거실 완성" },
-      { src: "img/blog_224300409689_2.jpg", cap: "방 완성" },
-      { src: "img/blog_224300409689_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224300409689_01.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224300409689_02.jpg", cap: "도배 후 · 거실" },
+      { src: "img/blog_224300409689_03.jpg", cap: "도배 후 · 안방" },
+      { src: "img/blog_224300409689_04.jpg", cap: "도배 후 · 작은방" },
+      { src: "img/blog_224300409689_05.jpg", cap: "도배 후 · 안방(붙박이장)" },
+      { src: "img/blog_224300409689_06.jpg", cap: "도배 후 · 주방" },
+      { src: "img/blog_224300409689_07.jpg", cap: "도배 전 · 거실 곰팡이" },
+      { src: "img/blog_224300409689_08.jpg", cap: "도배 전 · 작은방 곰팡이" },
+      { src: "img/blog_224300409689_09.jpg", cap: "도배 전 · 안방 곰팡이" },
+      { src: "img/blog_224300409689_10.jpg", cap: "도배 전 · 방" },
+      { src: "img/blog_224300409689_11.jpg", cap: "도배 전 · 주방" }
     ]
   },
   {
@@ -1319,9 +1663,9 @@ const PROJECTS = [
     desc: "설치 예정이던 옷장이 사이즈가 맞지 않아 철거하는 과정에서 손상된 해운대 롯데아파트 드레스룸을 부분 재시공한 현장입니다. 고객님이 보관하고 있던 동일한 벽지로 기존 패턴과 결 방향을 맞춰 재단해 자연스럽게 이어지도록 마감했습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224299660495",
     photos: [
-      { src: "img/blog_224299660495_1.jpg", cap: "부분도배 완성" },
-      { src: "img/blog_224299660495_2.jpg", cap: "시공 전 손상 부위" },
-      { src: "img/blog_224299660495_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224299660495_01.jpg", cap: "도배 후 · 드레스룸" },
+      { src: "img/blog_224299660495_02.jpg", cap: "도배 후 · 드레스룸" },
+      { src: "img/blog_224299660495_03.jpg", cap: "도배 전 · 드레스룸 손상 부위" }
     ]
   },
   {
@@ -1338,9 +1682,21 @@ const PROJECTS = [
     desc: "전체 리모델링이 진행 중인 부산 상가 건물의 천장과 벽면을 도배한 현장입니다. 곡선 계단과 긴 통창, 경사진 벽면이 함께 있는 구조라 방향과 패턴 흐름을 맞춰 시공했고, 조명 타공과 에어컨 주변 라인까지 깔끔하게 정리해 누드톤 인테리어와 화이트 계열 벽지가 잘 어우러졌습니다.",
     blogUrl: "https://blog.naver.com/lims_dobae/224299487868",
     photos: [
-      { src: "img/blog_224299487868_1.jpg", cap: "천장·벽면 완성" },
-      { src: "img/blog_224299487868_2.jpg", cap: "통창 쪽 천장 마감" },
-      { src: "img/blog_224299487868_3.jpg", cap: "블로그 대표 이미지" }
+      { src: "img/blog_224299487868_01.jpg", cap: "도배 후 · 통창 라운지" },
+      { src: "img/blog_224299487868_02.jpg", cap: "도배 후 · 통창 천장" },
+      { src: "img/blog_224299487868_03.jpg", cap: "도배 후 · 곡선 계단" },
+      { src: "img/blog_224299487868_04.jpg", cap: "도배 후 · 2층 홀" },
+      { src: "img/blog_224299487868_05.jpg", cap: "도배 후 · 홀 천장" },
+      { src: "img/blog_224299487868_06.jpg", cap: "도배 후 · 계단실" },
+      { src: "img/blog_224299487868_07.jpg", cap: "도배 후 · 천장 마감" },
+      { src: "img/blog_224299487868_08.jpg", cap: "도배 후 · 복도" },
+      { src: "img/blog_224299487868_09.jpg", cap: "도배 후 · 창가 천장" },
+      { src: "img/blog_224299487868_10.jpg", cap: "작업 사진 · 벽면 초배" },
+      { src: "img/blog_224299487868_11.jpg", cap: "작업 사진 · 천장 초배" },
+      { src: "img/blog_224299487868_12.jpg", cap: "도배 전 · 통창 천장" },
+      { src: "img/blog_224299487868_13.jpg", cap: "도배 전 · 계단" },
+      { src: "img/blog_224299487868_14.jpg", cap: "도배 전 · 천장" },
+      { src: "img/blog_224299487868_15.jpg", cap: "도배 전 · 복도" }
     ]
   }
 ];
@@ -1409,9 +1765,15 @@ function showPhoto(idx) {
   mHero.alt = activeProject.title + " - " + ph.cap;
   mCap.textContent = ph.cap;
   mCount.textContent = `${activeIdx + 1} / ${total}`;
+  let activeBtn = null;
   mThumbs.querySelectorAll(".thumb-btn").forEach((b, i) => {
-    b.classList.toggle("active", i === activeIdx);
+    const on = i === activeIdx;
+    b.classList.toggle("active", on);
+    if (on) activeBtn = b;
   });
+  if (activeBtn && activeBtn.scrollIntoView) {
+    activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  }
 }
 
 function openModal(id) {
