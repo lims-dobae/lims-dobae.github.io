@@ -408,7 +408,7 @@
   .spec-row + .spec-row { border-top: 1px solid var(--line); }
   .spec-row dt { font-weight: 700; color: var(--ink-soft); margin: 0; }
   .spec-row dd { margin: 0; color: var(--ink); font-weight: 600; }
-  .detail-desc { margin: 14px 0 16px; font-size: 14px; color: var(--ink); word-break: keep-all; }
+  .detail-desc { margin: 14px 0 16px; font-size: 14px; color: var(--ink); word-break: keep-all; white-space: pre-line; }
   .sheet-cta { display: grid; grid-template-columns: 1fr; gap: 8px; }
 
   /* Lightbox */
@@ -477,7 +477,7 @@
 <main class="wrap">
   <div class="sec-head">
     <h1 class="sec-title" id="secTitle">전체 시공사례</h1>
-    <span class="sec-count" id="secCount">39건</span>
+    <span class="sec-count" id="secCount">40건</span>
   </div>
 
   <section class="grid" id="grid" aria-live="polite"></section>
@@ -536,6 +536,24 @@
 
 <script>
 const PROJECTS = [
+  {
+    id: "banyeo-asiachon",
+    cat: "apt",
+    badge: "아파트",
+    title: "반여동 아시아선수촌아파트 부분도배",
+    shortSpec: "큰방 한 면 · 거실 한 면 · KS합지",
+    specs: [
+      ["위치", "부산 해운대구 반여동"],
+      ["공간", "아시아선수촌아파트 부분도배 (큰방 한 면, 거실 한 면)"],
+      ["자재", "KS합지"]
+    ],
+    desc: "작업범위 : 큰방 한면, 거실 한면.\n시공 벽지 : KS합지\n\n벽지가 찢어졌어요, 터졌어요 라고 말씀하시는 고객님들의 현장을 가서 확인해보면 열에 아홉은 초배지 재사용으로 인해 수축과 팽창을 반복하면서 결국 장력을 버티지 못하고 터지는 경우입니다.\n\n콘센트 주변, 기구주변, 코너 등 벽지의 장력이 다르게 작용하는 곳들이 여러번 도배를 거치면서 점점 약해지기 때문에 결국 터지고 맙니다.\n\n견적금액, 현장 상황등에 따라 초배지를 재사용해야 하는 경우도 있고 이것이 꼭 잘못되었다고 할 수는 없습니다.\n\n다만 초배지를 재사용하는경우 적절한 손보기를 한 뒤에 재사용을 한다면 문제가 없겠지만 무분별한 초배지 재사용은 반드시 하자를 동반하게 됩니다.\n\n안방과 거실 모두 기존 부직포를 제거하고 새롭게 초배를 한다음 정배를 하였고 거실은 특히 고객님께서 오래 머무는 공간으로 조금 더 신경을 썼습니다.\n\n아웃코너에는 코너비드를 이용하여 각을 살려주고 눈에 잘보이는 문선과 인터폰, 스위치 자리는 삼중지를 이용해 한번더 면을 잡아주었습니다.\n\n또한 이번에 시공한 벽지는 합지였는데 합지 이음매 자리에도 운용지를 걸어주어 시공퀄리티를 높여주고 마무리하였습니다.\n\n현장을 보고 원인을 파악한다음 그에 맞는 정확한 솔루션을 통해 정직한 도배를 하는 임서방도배입니다.",
+    photos: [
+      { src: "img/banyeo_asiachon_01.jpg", cap: "도배 후 · 거실 한 면" },
+      { src: "img/banyeo_asiachon_02.jpg", cap: "작업 사진 · 기존 부직포 제거 후 새 초배" },
+      { src: "img/banyeo_asiachon_03.jpg", cap: "도배 전 · 인터폰·스위치 주변 벽지 찢어짐" }
+    ]
+  },
   {
     id: "cheongsong",
     cat: "biz",
